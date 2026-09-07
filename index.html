@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ALHA — AI Lifestyle Health Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@1,700;1,900&family=Lato:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css?v=22"/>
+  <link rel="stylesheet" href="forest.css?v=3"/>
+</head>
+<body>
+
+<!-- ═══ PRELOADER ════════════════════════════════════════════════════════════ -->
+<div id="preloader">
+  <div class="pre-bg"></div>
+  <div class="pre-content">
+    <div class="pre-logo">ALHA</div>
+    <div class="pre-tagline">AI Lifestyle Health Assistant</div>
+    <div class="pre-counter-wrap">
+      <div class="pre-counter" id="preCounter">0</div>
+      <div class="pre-bar"><div class="pre-bar-fill" id="preBarFill"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CINEMATIC BACKGROUND ════════════════════════════════════════════════ -->
+<div class="cinematic-forest">
+  <div class="forest-bg"></div>
+  <div class="forest-color-grade"></div>
+  <div class="forest-depth-a"></div>
+  <div class="forest-depth-b"></div>
+  <div class="forest-light forest-light-a"></div>
+  <div class="forest-light forest-light-b"></div>
+  <div class="forest-light forest-light-c"></div>
+  <div class="forest-mist forest-mist-a"></div>
+  <div class="forest-mist forest-mist-b"></div>
+  <div class="forest-mist forest-mist-c"></div>
+  <div class="forest-vignette"></div>
+  <div class="forest-grain"></div>
+  <div class="forest-particles">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="forest-leaves">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <div class="forest-petals">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- ═══ TOP BAR ══════════════════════════════════════════════════════════════ -->
+<div class="topbar" id="topbar" style="display:none">
+  <div class="brand">
+    <span class="brand-title">ALHA</span>
+  </div>
+  <div class="topbar-right">
+    <span class="user-chip" id="userChip"></span>
+    <button class="icon-btn" id="logoutBtn" title="Logout" onclick="logout()">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 001 1h6a1 1 0 100-2H4V5h5a1 1 0 100-2H3zm10.293 4.293a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 01-1.414-1.414L14.586 11H8a1 1 0 110-2h6.586l-1.293-1.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ═══ AUTH SCREEN ══════════════════════════════════════════════════════════ -->
+<div class="container" id="authScreen">
+  <div class="auth-layout">
+
+    <!-- Left: Visual identity panel -->
+    <div class="auth-hero">
+      <h1 class="hero-title" id="heroTitle">ALHA</h1>
+      <p class="hero-subtitle" id="heroSubtitle">AI Lifestyle Health Assistant</p>
+      <p class="hero-tagline" id="heroTagline">Precision health intelligence, grounded in science<br>and attuned to the rhythms of your daily life.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><span>BMI</span><em>Analysis</em></div>
+        <div class="hero-stat-sep"></div>
+        <div class="hero-stat"><span>Sleep</span><em>Tracking</em></div>
+        <div class="hero-stat-sep"></div>
+        <div class="hero-stat"><span>Nutrition</span><em>Logging</em></div>
+        <div class="hero-stat-sep"></div>
+        <div class="hero-stat"><span>Vitals</span><em>Monitoring</em></div>
+      </div>
+    </div>
+
+    <!-- Marquee strip -->
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <span>BMI Analysis</span><span class="sep">✦</span>
+        <span>Sleep Tracking</span><span class="sep">✦</span>
+        <span>Nutrition Logging</span><span class="sep">✦</span>
+        <span>Vitals Monitoring</span><span class="sep">✦</span>
+        <span>Wellness Score</span><span class="sep">✦</span>
+        <span>AI Powered</span><span class="sep">✦</span>
+        <span>Calorie Tracker</span><span class="sep">✦</span>
+        <span>Health Dashboard</span><span class="sep">✦</span>
+        <span>Biometric Monitor</span><span class="sep">✦</span>
+        <!-- duplicate for seamless loop -->
+        <span>BMI Analysis</span><span class="sep">✦</span>
+        <span>Sleep Tracking</span><span class="sep">✦</span>
+        <span>Nutrition Logging</span><span class="sep">✦</span>
+        <span>Vitals Monitoring</span><span class="sep">✦</span>
+        <span>Wellness Score</span><span class="sep">✦</span>
+        <span>AI Powered</span><span class="sep">✦</span>
+        <span>Calorie Tracker</span><span class="sep">✦</span>
+        <span>Health Dashboard</span><span class="sep">✦</span>
+        <span>Biometric Monitor</span><span class="sep">✦</span>
+      </div>
+    </div>
+
+    <!-- Right: Auth form -->
+    <div class="auth-card">
+      <div class="tab-row">
+        <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Sign In</button>
+        <button class="tab-btn" id="tabRegister" onclick="switchTab('register')">Create Account</button>
+      </div>
+
+      <div id="loginForm">
+        <h2 class="auth-title">Welcome back</h2>
+        <p class="auth-sub">Sign in to continue your health journey.</p>
+        <div class="field">
+          <span>Username</span>
+          <input type="text" id="loginUser" placeholder="Enter username" autocomplete="username"/>
+        </div>
+        <div class="field">
+          <span>Password</span>
+          <input type="password" id="loginPass" placeholder="Enter password" autocomplete="current-password"/>
+        </div>
+        <button class="primary full-width" onclick="login()">Sign In</button>
+        <p class="auth-switch">No account? <a href="#" onclick="switchTab('register')">Create one</a></p>
+      </div>
+
+      <div id="registerForm" style="display:none">
+        <h2 class="auth-title">Create account</h2>
+        <p class="auth-sub">Begin your personalised wellness experience.</p>
+        <div class="field">
+          <span>Username</span>
+          <input type="text" id="regUser" placeholder="Choose a username" autocomplete="username"/>
+        </div>
+        <div class="field">
+          <span>Password</span>
+          <input type="password" id="regPass" placeholder="Choose a password" autocomplete="new-password"/>
+        </div>
+        <button class="primary full-width" onclick="register()">Create Account</button>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="switchTab('login')">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MAIN APP ══════════════════════════════════════════════════════════════ -->
+<div class="container" id="appScreen" style="display:none">
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPanel('panelAnalysis')">
+      <svg viewBox="0 0 20 20" fill="currentColor" class="nav-icon"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg>
+      Health Analysis
+    </button>
+    <button class="nav-tab" onclick="showPanel('panelBiometric')">
+      <svg viewBox="0 0 20 20" fill="currentColor" class="nav-icon"><path fill-rule="evenodd" d="M12 1.586l-4 4V12a4 4 0 108 0V5.586l-4-4zM10 16a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+      Biometric Monitor
+    </button>
+    <button class="nav-tab" onclick="showPanel('panelCalories')">
+      <svg viewBox="0 0 20 20" fill="currentColor" class="nav-icon"><path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C4.366 10.97 4 11.718 4 12.5 4 14.435 5.565 16 7.5 16h.5v1a1 1 0 001 1h2a1 1 0 001-1v-1h.5c1.935 0 3.5-1.565 3.5-3.5 0-.782-.366-1.53-1-2.034l-.893-.892 1.358-5.43a.997.997 0 00.01-.042L15.78 3H17a1 1 0 100-2H3z"/></svg>
+      Calorie Tracker
+    </button>
+    <button class="nav-tab" onclick="showPanel('panelHistory')">
+      <svg viewBox="0 0 20 20" fill="currentColor" class="nav-icon"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/></svg>
+      History
+    </button>
+  </div>
+
+  <!-- ── Health Analysis Panel ─────────────────────────────────────── -->
+  <div id="panelAnalysis" class="panel active">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3>Health Analysis</h3>
+          <p>Enter your daily metrics for personalised recommendations.</p>
+        </div>
+      </div>
+
+      <div class="disclaimer-banner reveal-item">
+        <strong>Educational Use Only</strong> — ALHA is a student project developed for academic purposes. It does not provide medical advice and is not a substitute for professional healthcare. Heart rate and temperature readings are shown separately in the Biometric Monitor tab.
+      </div>
+
+      <div class="form-grid reveal-item">
+        <div class="field"><span>Age (years)</span><input type="number" id="age" placeholder="e.g. 28" min="10" max="110"/></div>
+        <div class="field"><span>Weight (kg)</span><input type="number" id="weight" placeholder="e.g. 72" step="0.1"/></div>
+        <div class="field"><span>Height (cm)</span><input type="number" id="height" placeholder="e.g. 175" step="0.1"/></div>
+        <div class="field"><span>Water intake (ml)</span><input type="number" id="water" placeholder="e.g. 1800"/></div>
+        <div class="field"><span>Sleep last night (hours)</span><input type="number" id="sleep" placeholder="e.g. 7.5" step="0.5"/></div>
+        <div class="field"><span>Steps today</span><input type="number" id="steps" placeholder="e.g. 8500"/></div>
+      </div>
+
+      <button class="primary reveal-item" onclick="predict()">Analyse My Health</button>
+    </div>
+
+    <div class="result-card" id="resultCard" style="display:none">
+      <div class="result-header">
+        <div class="wellness-ring" id="wellnessRing">
+          <svg viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(131,153,88,0.20)" stroke-width="6"/>
+            <circle id="wellnessArc" cx="40" cy="40" r="34" fill="none" stroke="rgba(131,153,88,0.85)" stroke-width="6"
+                    stroke-dasharray="213.6" stroke-dashoffset="213.6" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+          </svg>
+          <span id="wellnessScore">—</span>
+        </div>
+        <div class="result-meta">
+          <h3 id="riskBadge" class="risk-badge">—</h3>
+          <p id="resultSummary"></p>
+        </div>
+      </div>
+      <div class="result-bmi">
+        <strong>BMI:</strong> <span id="bmiValue"></span> &nbsp;|&nbsp; <span id="bmiCat"></span>
+      </div>
+      <div class="findings-list" id="findingsList"></div>
+      <div class="advice-list" id="adviceList"></div>
+      <p class="ml-note" id="mlNote" style="display:none"></p>
+      <p style="font-size:0.78rem;color:#888;margin-top:14px;border-top:1px solid rgba(0,0,0,0.08);padding-top:10px">
+        This analysis is for educational purposes only and does not constitute medical advice.
+      </p>
+    </div>
+  </div>
+
+  <!-- ── Biometric Monitor Panel ────────────────────────────────────── -->
+  <div id="panelBiometric" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3>Biometric Monitor</h3>
+          <p>Real-time heart rate and temperature from Arduino sensor.</p>
+        </div>
+      </div>
+
+      <div class="disclaimer-banner" style="margin-bottom:18px">
+        <strong>Note:</strong> These readings are for demonstration and research purposes only. Consumer-grade optical sensors require proper placement and may not reflect clinical accuracy. Skin temperature (typically 32–36°C) differs from core body temperature. These values are <em>not</em> included in the wellness score calculation.
+      </div>
+
+      <div class="bio-monitor-grid">
+        <div class="bio-card">
+          <div class="bio-label">Heart Rate</div>
+          <div class="bio-value"><span id="inlineBpm">—</span><span class="bio-unit">bpm</span></div>
+          <div class="bio-status" id="inlineBpmStatus">Not connected</div>
+          <div class="bio-note">KY-039 optical pulse sensor · Rising zero-crossing detection · Median IBI filtering</div>
+        </div>
+        <div class="bio-card">
+          <div class="bio-label">Skin Temperature</div>
+          <div class="bio-value"><span id="inlineTemp">—</span><span class="bio-unit">°C</span></div>
+          <div class="bio-status" id="inlineTempStatus">Not connected</div>
+          <div class="bio-note">DS18B20 digital sensor · 1-Wire protocol · ±0.5°C accuracy</div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;padding:14px;background:rgba(16,86,102,0.06);border-radius:10px;border:1px solid rgba(16,86,102,0.15)">
+        <div style="font-size:0.85rem;font-weight:600;margin-bottom:10px;color:var(--c-cinnamon)">Arduino Serial Connection</div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <select id="portSelect" style="max-width:220px;flex:1"><option value="">Select Arduino port…</option></select>
+          <button class="primary" onclick="connectSerial()" style="padding:9px 18px;font-size:0.86rem">Connect</button>
+          <button class="secondary" onclick="disconnectSerial()" style="padding:9px 18px;font-size:0.86rem">Disconnect</button>
+          <button class="secondary" id="demoModeBtn" onclick="toggleDemoMode()" style="padding:9px 18px;font-size:0.86rem;background:rgba(16,86,102,0.12);border-color:rgba(16,86,102,0.3)">Demo Mode</button>
+        </div>
+        <div style="font-size:0.78rem;color:#888;margin-top:8px">Requires Chrome or Edge browser · Baud rate: 115200</div>
+      </div>
+
+      <div style="margin-top:16px;padding:12px 14px;background:rgba(200,234,224,0.3);border-radius:8px;font-size:0.82rem;color:#3a3a3a;line-height:1.6">
+        <strong>Known limitations:</strong> Ambient light can saturate the KY-039 sensor — cover the sensor fully during measurement. The first temperature reading is always discarded (DS18B20 warm-up). Signal stabilisation uses a rolling median filter (window = 8) to reduce noise, but readings may still fluctuate. Further development could use a MAX30102 sensor for combined SpO2 and heart rate with higher accuracy.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Calorie Tracker Panel ──────────────────────────────────────── -->
+  <div id="panelCalories" class="panel">
+
+
+    <div class="card reveal-item">
+      <div class="card-head">
+        <h3>Calorie Tracker</h3>
+        <p>Search for foods including Turkish and Arabic cuisine. All values are approximate.</p>
+      </div>
+      <div class="search-row">
+        <input type="text" id="foodSearch" placeholder="Search: kebab, hummus, baklava, salmon…" oninput="searchFood()"/>
+      </div>
+      <div class="food-results" id="foodResults"></div>
+      <div class="daily-total">
+        <span>Today's total:</span>
+        <strong id="calorieTotal">0</strong>
+        <span>kcal</span>
+      </div>
+    </div>
+    <div class="card reveal-item" id="foodLogCard">
+      <div class="card-head"><h3>Today's Food Log</h3></div>
+      <div id="foodLogList"><p class="empty-state">No foods logged yet.</p></div>
+    </div>
+  </div>
+
+  <!-- ── History Panel — Dashboard v3 ─────────────────────────────── -->
+  <div id="panelHistory" class="panel">
+
+    <div class="db-header">
+      <div>
+        <h2 class="db-title text-reveal">Health Dashboard</h2>
+        <p class="db-subtitle text-reveal text-reveal-delay-1">Your latest wellness records at a glance</p>
+      </div>
+      <button class="db-refresh-btn" onclick="loadHistory()">&#8635; Refresh</button>
+    </div>
+
+    <!-- Empty state -->
+    <div id="historyEmpty" style="display:none">
+      <div class="db-empty">No health records yet — run your first analysis to populate this dashboard.</div>
+    </div>
+
+    <!-- Dashboard body -->
+    <div id="dashboardContent" style="display:none">
+
+      <!-- ── Row 1: Three coloured summary cards ──────────────── -->
+      <div class="db-top-row">
+
+        <!-- Card A: Wellness / Score -->
+        <div class="db-card">
+          <div class="flip-inner">
+            <div class="card-front db-card-peach">
+              <div class="db-card-top">
+                <span class="db-card-icon">&#9829;</span>
+                <span class="db-card-title">Wellness Score</span>
+              </div>
+              <div class="db-score-wrap">
+                <div class="db-ring-box">
+                  <svg width="72" height="72" viewBox="0 0 72 72">
+                    <circle cx="36" cy="36" r="28" fill="none" stroke="rgba(0,0,0,0.10)" stroke-width="6"/>
+                    <circle id="dashWellnessArc" cx="36" cy="36" r="28" fill="none"
+                            stroke="rgba(0,0,0,0.55)" stroke-width="6"
+                            stroke-dasharray="175.9" stroke-dashoffset="175.9"
+                            stroke-linecap="round" transform="rotate(-90 36 36)"/>
+                  </svg>
+                  <span class="db-ring-num" id="dashWellnessScore">—</span>
+                </div>
+                <div class="db-score-info">
+                  <div class="db-big-label" id="dashRiskPill">—</div>
+                  <div class="db-hint" id="dashRiskDate"></div>
+                </div>
+              </div>
+              <div class="db-card-summary" id="dashWellnessSub"></div>
+            </div>
+            <div class="card-back db-card-peach">
+              <div class="card-back-icon">&#9829;</div>
+              <div class="card-back-title">Wellness</div>
+              <div class="card-back-big" id="dashWellnessScoreBack">—</div>
+              <div class="card-back-sub" id="dashRiskPillBack">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card B: Health Metrics -->
+        <div class="db-card">
+          <div class="flip-inner">
+            <div class="card-front db-card-lavender">
+              <div class="db-card-top">
+                <span class="db-card-icon">&#9675;</span>
+                <span class="db-card-title">Health Metrics</span>
+              </div>
+              <div class="db-metric-grid">
+                <div class="db-metric-item">
+                  <div class="db-metric-val" id="dashBmi">—</div>
+                  <div class="db-metric-lbl">BMI</div>
+                  <div class="db-metric-sub" id="dashBmiCat"></div>
+                </div>
+                <div class="db-metric-item">
+                  <div class="db-metric-val" id="dashHr">—</div>
+                  <div class="db-metric-lbl">Heart Rate</div>
+                </div>
+                <div class="db-metric-item">
+                  <div class="db-metric-val" id="dashSleep">—</div>
+                  <div class="db-metric-lbl">Sleep</div>
+                </div>
+                <div class="db-metric-item">
+                  <div class="db-metric-val" id="dashWater">—</div>
+                  <div class="db-metric-lbl">Water</div>
+                </div>
+              </div>
+              <div class="db-bmi-track-wrap">
+                <div class="db-bmi-track"><div class="db-bmi-dot" id="dashBmiDot"></div></div>
+                <div class="db-bmi-labels">
+                  <span>Under</span><span>Normal</span><span>Over</span><span>Obese</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-back db-card-lavender">
+              <div class="card-back-icon">&#9675;</div>
+              <div class="card-back-title">BMI</div>
+              <div class="card-back-big" id="dashBmiBack">—</div>
+              <div class="card-back-sub" id="dashBmiCatBack">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card C: Activity -->
+        <div class="db-card">
+          <div class="flip-inner">
+            <div class="card-front db-card-mint">
+              <div class="db-card-top">
+                <span class="db-card-icon">&#9650;</span>
+                <span class="db-card-title">Activity</span>
+              </div>
+              <div class="db-steps-big" id="dashSteps">—</div>
+              <div class="db-steps-label">steps today</div>
+              <div class="db-steps-bar-wrap">
+                <div class="db-steps-bar" id="dashStepsBar"></div>
+              </div>
+              <div class="db-hint" style="margin-top:8px">Target: 10,000 steps</div>
+            </div>
+            <div class="card-back db-card-mint">
+              <div class="card-back-icon">&#9650;</div>
+              <div class="card-back-title">Steps Today</div>
+              <div class="card-back-big" id="dashStepsBack">—</div>
+              <div class="card-back-sub" id="dashStepsSubBack">of 10,000 goal</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /db-top-row -->
+
+      <!-- ── Row 2: Recommendations + Calorie Log ─────────────── -->
+      <div class="db-mid-row">
+
+        <!-- Card D: Recommendations -->
+        <div class="db-card">
+          <div class="flip-inner">
+            <div class="card-front db-card-pink">
+              <div class="db-card-top">
+                <span class="db-card-icon">&#9733;</span>
+                <span class="db-card-title">Latest Recommendations</span>
+              </div>
+              <div id="dashAdviceList" class="db-advice-list">
+                <div class="db-hint">No recommendations yet.</div>
+              </div>
+            </div>
+            <div class="card-back db-card-pink">
+              <div class="card-back-icon">&#9733;</div>
+              <div class="card-back-title">AI Suggestions</div>
+              <div class="card-back-sub" id="dashAdviceBackSub">Run an analysis to get personalised tips.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card E: Calorie Log — no flip (scrollable content) -->
+        <div class="db-card db-card-no-flip">
+          <div class="card-front db-card-cream" style="position:relative;border-radius:20px;padding:22px 20px 18px;overflow:hidden;height:100%;min-height:220px;">
+            <div class="db-card-top">
+              <span class="db-card-icon">&#9679;</span>
+              <span class="db-card-title">Recent Calorie Log</span>
+              <span class="db-kcal-total" id="dashKcalTotal"></span>
+            </div>
+            <div id="dashCalorieList" class="db-calorie-list">
+              <div class="db-hint">No food logs yet.</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /db-mid-row -->
+
+      <!-- ── Row 3: Wellness Trend Chart ──────────────────────────── -->
+      <div class="db-section-head">
+        <span>Wellness Trend</span>
+        <span class="db-badge" id="dashTrendBadge"></span>
+      </div>
+      <div class="trend-chart-wrap">
+        <canvas id="trendChart" class="trend-chart"></canvas>
+        <div class="trend-empty" id="trendEmpty">No history yet — analyse your health to start tracking.</div>
+      </div>
+
+      <!-- ── Row 4: Health log timeline ─────────────────────────── -->
+      <div class="db-section-head" style="margin-top:20px">
+        <span>Health Log History</span>
+        <span class="db-badge" id="dashLogCount"></span>
+      </div>
+      <div id="historyList"></div>
+
+    </div><!-- /dashboardContent -->
+  </div><!-- /panelHistory -->
+
+</div>
+
+<!-- ═══ TOAST ═════════════════════════════════════════════════════════════════ -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js?v=38"></script>
+<script src="forest.js?v=3"></script>
+</body>
+</html>

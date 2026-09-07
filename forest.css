@@ -1,0 +1,244 @@
+/* =============================================================================
+   forest.css — Cinematic Forest Background
+   Palette: Olive · English Rose · Cinnamon · Burnt Umber · Eggshell
+   ============================================================================= */
+
+.cinematic-forest {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ─── Photograph Layer ─────────────────────────────────────── */
+.forest-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('assets/son.jpg');
+  background-size: cover;
+  background-position: center 60%;
+  background-repeat: no-repeat;
+  background-color: #1a0e06;
+  /* Subtle slow zoom for depth */
+  animation: bgBreath 20s ease-in-out infinite alternate;
+  transform-origin: center 60%;
+  will-change: transform;
+}
+
+/* ─── Deep depth overlay — simulates distance haze ────────── */
+.forest-color-grade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 120% 60% at 50% 100%, rgba(76, 48, 32, 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 80% 40% at 50% 0%,   rgba(14, 8, 4, 0.45) 0%, transparent 60%),
+    linear-gradient(180deg,
+      rgba(44, 24, 10, 0.30) 0%,
+      rgba(120, 90, 40, 0.08) 40%,
+      rgba(76, 48, 32, 0.35) 100%
+    );
+  mix-blend-mode: multiply;
+}
+
+/* ─── Parallax depth layer A — mid-distance warm haze ──────── */
+.forest-depth-a {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 100% 50% at 50% 70%,
+    rgba(154, 94, 64, 0.12) 0%,
+    transparent 65%
+  );
+  animation: depthPulse 14s ease-in-out infinite alternate;
+  will-change: opacity;
+}
+
+/* ─── Parallax depth layer B — foreground vignette ─────────── */
+.forest-depth-b {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 90% 80% at 50% 50%,
+    transparent 50%,
+    rgba(30, 15, 5, 0.50) 100%
+  );
+}
+
+/* ─── Light shafts ──────────────────────────────────────────── */
+.forest-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: opacity;
+  animation: lightPulse 9s ease-in-out infinite alternate;
+}
+
+.forest-light-a {
+  background: radial-gradient(
+    ellipse 35% 65% at 28% 15%,
+    rgba(226, 200, 130, 0.18),
+    transparent 70%
+  );
+  animation-duration: 9s;
+}
+
+.forest-light-b {
+  background: radial-gradient(
+    ellipse 25% 55% at 72% 8%,
+    rgba(201, 180, 110, 0.12),
+    transparent 65%
+  );
+  animation-duration: 13s;
+  animation-delay: -5s;
+}
+
+/* New: third shaft — rose-tinted ──────────────────────────── */
+.forest-light-c {
+  background: radial-gradient(
+    ellipse 20% 45% at 50% 5%,
+    rgba(226, 147, 154, 0.08),
+    transparent 60%
+  );
+  animation-duration: 17s;
+  animation-delay: -8s;
+}
+
+/* ─── Mist bands ────────────────────────────────────────────── */
+.forest-mist {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: mistDrift 20s ease-in-out infinite alternate;
+}
+
+.forest-mist-a {
+  top: 52%;
+  height: 16%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 205, 202, 0.09) 40%,
+    rgba(201, 205, 202, 0.13) 60%,
+    transparent
+  );
+  animation-duration: 20s;
+}
+
+.forest-mist-b {
+  top: 66%;
+  height: 11%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(180, 200, 160, 0.07) 45%,
+    rgba(180, 200, 160, 0.10) 55%,
+    transparent
+  );
+  animation-duration: 27s;
+  animation-delay: -10s;
+}
+
+/* New: low ground mist ────────────────────────────────────── */
+.forest-mist-c {
+  top: 78%;
+  height: 14%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(154, 94, 64, 0.06) 35%,
+    rgba(201, 205, 202, 0.09) 50%,
+    rgba(154, 94, 64, 0.06) 65%,
+    transparent
+  );
+  animation-duration: 34s;
+  animation-delay: -16s;
+  animation-direction: alternate-reverse;
+}
+
+/* ─── Vignette ──────────────────────────────────────────────── */
+.forest-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 82% 82% at 50% 50%,
+    transparent 42%,
+    rgba(14, 7, 3, 0.55) 100%
+  );
+  pointer-events: none;
+}
+
+/* ─── Film grain ────────────────────────────────────────────── */
+.forest-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.030;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23grain)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  animation: grainShift 0.10s steps(1) infinite;
+  pointer-events: none;
+}
+
+/* ─── Particles / leaves / petals — disabled ────────────────── */
+.forest-particles span,
+.forest-leaves i,
+.forest-petals span { display: none; }
+
+/* =============================================================================
+   @keyframes
+   ============================================================================= */
+
+@keyframes bgBreath {
+  0%   { transform: scale(1.00) translateY(0px); }
+  100% { transform: scale(1.04) translateY(-8px); }
+}
+
+@keyframes depthPulse {
+  0%   { opacity: 0.5; }
+  100% { opacity: 1.0; }
+}
+
+@keyframes mistDrift {
+  0%   { transform: translateX(0); opacity: 0.8; }
+  100% { transform: translateX(6%); opacity: 1; }
+}
+
+@keyframes lightPulse {
+  0%   { opacity: 0.5; }
+  100% { opacity: 1.0; }
+}
+
+@keyframes grainShift {
+  0%   { background-position: 0 0; }
+  25%  { background-position: -50px -30px; }
+  50%  { background-position: 30px -60px; }
+  75%  { background-position: -20px 40px; }
+  100% { background-position: 50px 20px; }
+}
+
+@keyframes particleFloat {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  8%   { opacity: var(--opacity, 0.6); }
+  92%  { opacity: var(--opacity, 0.6); }
+  100% { transform: translateY(-110vh) translateX(var(--drift, 20px)); opacity: 0; }
+}
+
+@keyframes leafFall {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  5%   { opacity: var(--leaf-opacity, 0.45); }
+  95%  { opacity: var(--leaf-opacity, 0.45); }
+  100% { transform: translateY(110vh) translateX(var(--leaf-drift, 60px)) rotate(var(--leaf-rot, 360deg)); opacity: 0; }
+}
+
+@keyframes petalDrift {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  6%   { opacity: var(--petal-opacity, 0.35); }
+  94%  { opacity: var(--petal-opacity, 0.35); }
+  100% { transform: translateY(110vh) translateX(var(--drift, 40px)) rotate(var(--leaf-rot, 180deg)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-forest * { animation-play-state: paused !important; }
+}

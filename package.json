@@ -1,0 +1,16 @@
+{
+  "name": "alha",
+  "version": "1.0.0",
+  "description": "ALHA - AI Lifestyle Health Assistant",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "fast-check": "3.22.0",
+    "jest": "29.7.0",
+    "jest-environment-node": "29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  }
+}
