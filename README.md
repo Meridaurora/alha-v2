@@ -65,3 +65,19 @@ On Windows you can just run `start.bat`, which launches both servers.
 ## Author
 
 **Zerda Yıldırım** — Üsküdar University, Computer Engineering, 2026
+
+
+## Node.js / Express / PostgreSQL backend
+
+The backend is also available as a **Node.js + Express + PostgreSQL** version in [`backend-node/`](backend-node/).
+It implements the same REST API as the FastAPI version, so the frontend works with either backend without changes.
+
+- **Express** REST API with JWT authentication and bcrypt password hashing
+- **PostgreSQL** database (tested with a cloud-hosted Neon database)
+- **ML model in JavaScript:** the scikit-learn logistic regression was exported to JSON and runs without Python
+- **53 automated tests** (Jest + Supertest), run on every push with GitHub Actions
+- Results checked against the Python version on 300 random inputs: identical scores, messages and predictions
+
+**Run it (Windows):** set up `backend-node/.env` (see `backend-node/.env.example`), run `npm install` in `backend-node/`, then double-click `start-node.bat`.
+
+Details, API table and migration notes: [`backend-node/README.md`](backend-node/README.md)
